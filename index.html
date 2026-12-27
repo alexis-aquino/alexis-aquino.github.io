@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexis Mikael Aquino, Computer Science student</title>
+<meta name="description" content="Projects, training and experience of Alexis Mikael Aquino, a fourth-year Computer Science student at the University of Batangas.">
+<meta name="theme-color" content="#cdd6f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#training">Training</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="wrap intro">
+    <h1>I’m Alexis Mikael Aquino. I build software that learns from data.</h1>
+    <p>I’m a fourth-year Computer Science student at the University of Batangas, looking for an on-the-job training placement in software or machine learning.</p>
+  </div>
+
+  <section class="wrap demo" aria-labelledby="demo-title">
+    <div class="demo-head">
+      <h2 id="demo-title">Try my churn model</h2>
+      <p>Each dot is one of 1,409 telecom customers the model had never seen, lined up from lowest risk to highest. Move the cutoff to decide who gets flagged as likely to leave.</p>
+    </div>
+    <canvas id="field" role="img" aria-label="1,409 customers ordered by predicted risk. The sentence below the slider gives the results."></canvas>
+    <div class="control">
+      <label for="cutoff">Flag customers with a risk score of <output id="cut-out" for="cutoff">30%</output> or more</label>
+      <input type="range" id="cutoff" name="cutoff" min="20" max="72" value="30">
+    </div>
+    <div class="legend">
+      <span><i class="k left"></i>Left the company</span>
+      <span><i class="k stay"></i>Stayed</span>
+      <span><i class="k missed"></i>Left, but not flagged</span>
+    </div>
+    <p class="readout" id="readout" aria-live="polite">At 30%, the model flags 995 customers. It catches 364 of the 374 who left and misses 10. The other 631 flagged customers would have stayed.</p>
+  </section>
+</header>
+
+<main id="main">
+  <section class="wrap block" id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div class="text">
+        <h3>Customer churn prediction</h3>
+        <p>That’s the model at the top of this page. It estimates which telecom customers are likely to leave, using their contract, bill and services.</p>
+        <p>I chose a 30% cutoff because missing someone who leaves costs more than one unneeded offer. The trade-off is real: it catches 97% of leavers but flags about 7 in 10 customers. The costs behind that choice are my assumptions, so a company should replace them with its own.</p>
+        <p class="tools">Python, XGBoost, scikit-learn, Streamlit</p>
+        <p><a href="https://github.com/alexis-aquino/customer-churner">See the churn code on GitHub</a></p>
+      </div>
+      <table class="facts">
+        <caption>What I found in 7,043 customers</caption>
+        <thead><tr><th scope="col">Contract</th><th scope="col">Left</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Month to month</th><td>43%</td></tr>
+          <tr><th scope="row">One year</th><td>11%</td></tr>
+          <tr><th scope="row">Two years</th><td>3%</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="project flip">
+      <div class="text">
+        <h3>Philippine property price estimator</h3>
+        <p>I collected 1,500 Metro Manila condo listings, cleaned them down to 1,380, and trained a model to estimate the asking price.</p>
+        <p>My first version scored 99%, which was too good to be true. One of its inputs, price per square meter, was giving the answer away. I removed it and tested again on listings the model had never seen. The honest result is an R² of 0.87, and a typical estimate is about 20% off.</p>
+        <p class="tools">Python, Playwright, scikit-learn, Streamlit</p>
+        <p><a href="https://github.com/alexis-aquino/Philippine-property-price-estimator">See the estimator code on GitHub</a></p>
+      </div>
+      <figure class="plot">
+        <div class="pick">
+          <label for="city">Highlight a city</label>
+          <select id="city" name="city"></select>
+        </div>
+        <canvas id="scatter" role="img" aria-label="Scatter plot of condo asking price against floor area. The caption describes the selected city."></canvas>
+        <figcaption id="city-note" aria-live="polite"></figcaption>
+      </figure>
+    </article>
+
+    <article class="project single">
+      <div class="text">
+        <h3>UB There, my thesis project</h3>
+        <p>A handbook assistant for University of Batangas students, built in a team of three. Students ask a question in their own words and get an answer drawn from official university documents.</p>
+        <p>AI assistants tend to make things up when they don’t know. This one checks first whether the handbook covers the question. If it doesn’t, the assistant says so and offers to send the question to the right office.</p>
+        <p class="tools">Python, FastAPI, React, LlamaIndex, ChromaDB</p>
+        <p class="aside">The code is private for now, but I’m happy to walk you through it.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="wrap two">
+      <div>
+        <h2>Work experience</h2>
+        <h3>Remote market research assistant, Dynata</h3>
+        <p class="when">February to March 2022</p>
+        <p>Conducted online market research surveys, and checked and cleaned the collected data.</p>
+        <h3>Work immersion, Creotec Philippines Inc.</h3>
+        <p class="when">February to April 2019</p>
+        <p>Corrected defective items that did not meet quality requirements.</p>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <h3>BS Computer Science, University of Batangas</h3>
+        <p class="when">2023 to present</p>
+        <h3>Senior high school, University of Batangas</h3>
+        <p class="when">2018 to 2020</p>
+        <p>Best Research Paper awardee in 2020.</p>
+      </div>
+      <div class="orgs">
+        <h3>Student organizations</h3>
+        <p>I’m Vice President of External Affairs of the University of Batangas Chorale for 2026 to 2027, after serving as its auditor and property custodian. In December 2026 the group won two silver awards at the 9th Cantata Macau International Choir Festival and Competition.</p>
+        <p>I’m also a member of the Brahman Integrated Computing Society.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="training">
+    <h2>Training</h2>
+    <p class="lead">Cisco and AWS issued these five badges. You can check each one on Credly.</p>
+    <ul class="badges">
+      <li><span class="name">Data Analytics Essentials</span><span class="by">Cisco</span><time datetime="2026-11-11">November 2026</time><a href="https://www.credly.com/badges/04e23279-b405-4e1c-9327-beaf2c8e66ad/public_url" aria-label="Verify Data Analytics Essentials">Verify</a></li>
+      <li><span class="name">AWS Cloud Quest: Cloud Practitioner</span><span class="by">Amazon Web Services</span><time datetime="2026-09-22">September 2026</time><a href="https://www.credly.com/badges/64616b48-d5ce-429b-87dd-2ed45cf0a6a9/public_url" aria-label="Verify AWS Cloud Quest: Cloud Practitioner">Verify</a></li>
+      <li><span class="name">AWS Academy Graduate: Cloud Foundations</span><span class="by">Amazon Web Services</span><time datetime="2026-09-20">September 2026</time><a href="https://www.credly.com/badges/cb4432ab-a78c-4c4f-9bb5-9fccd4639889/public_url" aria-label="Verify AWS Academy Graduate: Cloud Foundations">Verify</a></li>
+      <li><span class="name">AWS Cloud Quest: Generative AI Practitioner</span><span class="by">Amazon Web Services</span><time datetime="2026-06-26">June 2026</time><a href="https://www.credly.com/badges/bbaf74ac-9abd-44f4-adcc-0fdd75257a0b/public_url" aria-label="Verify AWS Cloud Quest: Generative AI Practitioner">Verify</a></li>
+      <li><span class="name">AWS Academy Graduate: Generative AI Foundations</span><span class="by">Amazon Web Services</span><time datetime="2026-06-24">June 2026</time><a href="https://www.credly.com/badges/65a8d767-1039-438f-84e6-abda7907a04d/public_url" aria-label="Verify AWS Academy Graduate: Generative AI Foundations">Verify</a></li>
+    </ul>
+    <details>
+      <summary>Show 13 seminars and short courses</summary>
+      <ul class="seminars">
+        <li>Leadership, Technology &amp; Business Innovation Webinar Series 15, MVConsultancy, December 2026</li>
+        <li>AI Fundamentals: Stay Ahead of the AI Curve, UpskillTechPH, December 2026</li>
+        <li>CTRL + AI: Advancing Artificial Intelligence Through Development and Management, November 2026</li>
+        <li>Bridging Education and Financial Independence, November 2026</li>
+        <li>Building with Amazon Quick and Launch Your Tech Career, November 2026</li>
+        <li>From Clicks to Consequences: How Cybercrime Impacts Your Life and Career, October 2026</li>
+        <li>2025 Philippine Innovation Conference, November 2025</li>
+        <li>Future Forward: AI, Security, &amp; Web3, November 2025</li>
+        <li>CICT IT Congress, March 2025</li>
+        <li>Campus DevCon, April 2024</li>
+        <li>Blocksmith, January 2024</li>
+        <li>Introduction to Cloud Computing, IBM SkillsBuild, November 2023</li>
+        <li>What Is Blockchain?, IBM SkillsBuild, November 2023</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap contact-in">
+    <img src="photo.jpg" width="440" height="421" alt="Alexis Mikael Aquino in a black suit and tie">
+    <div>
+      <h2>Have an OJT opening? I’d like to hear about it.</h2>
+      <p><a class="mail" href="mailto:alexismikaquino@gmail.com">alexismikaquino@gmail.com</a></p>
+      <p><a href="https://github.com/alexis-aquino">GitHub</a> <a href="https://www.credly.com/users/alexis-mikael-aquino">Credly</a></p>
+      <p>Batangas City, Philippines</p>
+    </div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
